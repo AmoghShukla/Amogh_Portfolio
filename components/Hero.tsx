@@ -84,7 +84,7 @@ export default function Hero() {
           }}
         >
           Building scalable backend systems, clean APIs, and maintainable code.
-          Currently interning at Coditas — working with Python, FastAPI, PostgreSQL, and
+          Currently interning at Quick Heal Technologies Ltd. — working with Python, PyTest, Selenium, Java and
           GenAI.
         </p>
 

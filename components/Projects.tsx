@@ -1,6 +1,28 @@
 "use client";
 const projects = [
   {
+    name: "ResolveHQ",
+
+    tagline: "AI-Powered Customer Support Platform",
+
+    description: "A modern AI-powered customer support platform designed to manage the complete support lifecycle through structured ticket workflows, real-time conversations, role-based access, AI-assisted resolution, secure file management, and operational analytics.",
+
+    points: [
+
+      "AI Support Copilot Provides customer context, authorised ticket actions, and context-aware reply drafting to assist support agents",
+
+      "Real-Time Ticket Operations Uses WebSockets for live customer-agent conversations, queue updates, assignments, and ticket status changes",
+
+      "Enterprise Support Workflows Implements JWT authentication, RBAC, ticket lifecycle management, AWS S3 attachments, AWS SES notifications, and customer feedback",
+
+    ],
+
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Pydantic", "JWT", "WebSockets", "Groq", "Llama", "AWS S3", "AWS SES", "Docker", "Uvicorn"],
+
+    github: "https://github.com/AmoghShukla/ResolveHQ.git"
+
+  },
+  {
     name: "Abroadly",
 
     tagline: "Evidence-Led Master's Application Platform",

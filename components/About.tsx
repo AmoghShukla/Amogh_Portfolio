@@ -1,10 +1,10 @@
 export default function About() {
   const skills = [
-    { cat: "Languages", items: ["Python", "C++", "SQL"] },
+    { cat: "Languages", items: ["Python", "C++", "Java"] },
     { cat: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "JWT", "REST APIs"] },
     { cat: "Databases", items: ["PostgreSQL", "MySQL"] },
-    { cat: "Tools", items: ["Git", "GDB", "Postman", "DBeaver", "RabbitMQ", "VS Debugger"] },
-    { cat: "Concepts", items: ["DSA", "OOP", "OS", "DBMS", "Celery", "RAG Pipelines", "LLM"] },
+    { cat: "Tools", items: ["Git", "GDB", "Redis", "Postman", "DBeaver", "RabbitMQ", "VS Debugger"] },
+    { cat: "Others", items: ["RAG", "Object Oriented Programming", "DBMS", "LLM", "GenAI"] },
   ];
 
   return (

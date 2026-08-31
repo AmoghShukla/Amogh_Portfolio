@@ -1,6 +1,72 @@
 "use client";
 const projects = [
   {
+    name: "Abroadly",
+
+    tagline: "Evidence-Led Master's Application Platform",
+
+    description: "An evidence-led platform for planning Master's applications abroad that transforms a student's academic profile into personalised programme recommendations, eligibility signals, affordability comparisons, document workflows, and application actions.",
+
+    points: [
+
+      "Personalised Programme Matching Uses deterministic scoring across academic fit, programme relevance, eligibility, budget, profile strength, and application risk",
+
+      "Evidence-Based Guidance Separates source-backed programme information from AI-assisted recommendations and clearly distinguishes profile matching from admission probability",
+
+      "End-to-End Application Planning Combines profile management, programme discovery, what-if simulations, resume extraction, document management, and application tracking",
+
+    ],
+
+    stack: ["Python", "FastAPI", "React", "TypeScript", "Vite", "Material UI", "PostgreSQL", "SQLAlchemy", "Alembic", "Redis", "Docker", "Pydantic", "JWT"],
+
+    github: "https://github.com/AmoghShukla/Abroadly.git"
+
+  },
+  {
+    name: "ChatX",
+
+    tagline: "Modular FastAPI Chat Backend",
+
+    description: "A modular backend application built with FastAPI, structured around feature-based separation and reusable backend components to provide a clean foundation for building scalable Python web applications.",
+
+    points: [
+
+      "Modular Backend Architecture Organizes application logic into core, feature, and utility modules for improved maintainability",
+
+      "FastAPI Service Layer Provides a lightweight asynchronous REST backend with a clean and extensible application structure",
+
+      "Production-Oriented Python Setup Uses Poetry for dependency management and a structured project configuration for reproducible development",
+
+    ],
+
+    stack: ["Python", "FastAPI", "Uvicorn", "Poetry", "REST API"],
+
+    github: "https://github.com/AmoghShukla/ChatX.git"
+
+  },
+  {
+    name: "Simple Realtime Chat App",
+
+    tagline: "Real-Time WebSocket Chat Application",
+
+    description: "A lightweight real-time messaging application built with FastAPI and WebSockets, demonstrating asynchronous communication, connection lifecycle management, and server-side message broadcasting between multiple connected clients.",
+
+    points: [
+
+      "Real-Time Messaging Enables multiple clients to communicate instantly through persistent bidirectional WebSocket connections",
+
+      "Connection Management Handles client connections, disconnections, unique client identification, and live connection notifications",
+
+      "Asynchronous Backend Architecture Uses FastAPI async endpoints and a custom connection manager for efficient real-time communication",
+
+    ],
+
+    stack: ["Python", "FastAPI", "WebSockets", "Uvicorn", "HTML", "CSS", "JavaScript"],
+
+    github: "https://github.com/AmoghShukla/Simple_Realtime_ChatAPP.git"
+
+  },
+  {
     name: "Assetra",
     tagline: "Enterprise Asset Management System",
     description: "Assetra is a scalable backend-driven asset management platform designed to streamline organizational asset tracking, allocation, lifecycle management, and access control through a structured and maintainable system architecture.",

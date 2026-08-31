@@ -16,7 +16,7 @@ const experiences = [
   {
     role: "Software Engineering Intern",
     company: "Coditas",
-    period: "Jan 2026 — Present",
+    period: "Jan 2026 — June 2026",
     points: [
       "Developed and maintained scalable RESTful backend services using FastAPI, powering authentication systems, user management, AI-driven workflows, and business-critical operations.",
       "Integrated Generative AI capabilities using LLM APIs to build intelligent backend features including conversational systems, prompt handling, and AI-powered response generation.",

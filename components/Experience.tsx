@@ -15,7 +15,7 @@ const experiences = [
   },
   {
     role: "Software Engineering Intern",
-    company: "Coditas",
+    company: "Coditas Solutions LLP",
     period: "Jan 2026 — June 2026",
     points: [
       "Developed and maintained scalable RESTful backend services using FastAPI, powering authentication systems, user management, AI-driven workflows, and business-critical operations.",

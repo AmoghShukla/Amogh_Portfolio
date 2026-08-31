@@ -18,16 +18,18 @@ export default function About() {
               className="mb-5 leading-relaxed"
               style={{ color: "#9e9b94", fontSize: "0.875rem", lineHeight: 1.9 }}
             >
-              I&apos;m a final-year B.Tech student in AI and Data Science at Ajeenkya D Y Patil
-              University, Pune — with a GPA of 8.66. I specialize in building backend
-              systems that are clean, maintainable, and performant.
+              I&apos;m a Software Engineer focused on building backend systems and AI-powered
+              applications. I work primarily with Python, FastAPI, REST APIs, databases,
+              and Generative AI, with an emphasis on writing clean, scalable, and
+              maintainable systems.
             </p>
             <p
               style={{ color: "#9e9b94", fontSize: "0.875rem", lineHeight: 1.9 }}
             >
-              Outside of professional work, I&apos;ve done research on UPI adoption, recession
-              impacts on financial markets, international tourism trends, and graph
-              algorithm applications in urban planning.
+              I enjoy working on problems that sit at the intersection of software
+              engineering and data — from designing reliable backend architectures and
+              integrating LLMs to exploring how data and algorithms can be applied to
+              real-world problems.
             </p>
           </div>
 

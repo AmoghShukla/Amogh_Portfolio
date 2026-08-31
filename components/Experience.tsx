@@ -1,6 +1,20 @@
 const experiences = [
   {
     role: "Software Engineering Intern",
+    company: "Quick Heal Technologies Ltd.",
+    period: "July 2026 — Present",
+    points: [
+      "Validated 10+ core software functionalities and APIs across development cycles, ensuring reliability and expected system behavior.",
+      "Investigated and reproduced 20+ software defects using application logs, SQL databases, debugging tools, and API testing workflows.",
+      "Collaborated with developers to identify root causes, verify fixes, and improve software reliability across development builds.",
+      "Performed API testing and functional validation using Postman, while automating and supporting test workflows with Python and PyTest.",
+      "Worked with Docker and VMware environments to reproduce issues and validate application behavior across controlled environments.",
+      "Tracked, documented, and followed defects through JIRA, collaborating with engineering teams through resolution.",
+    ],
+    stack: ["Python", "PyTest", "SQL", "Postman", "JIRA", "Docker", "VMware"],
+  },
+  {
+    role: "Software Engineering Intern",
     company: "Coditas",
     period: "Jan 2026 — Present",
     points: [

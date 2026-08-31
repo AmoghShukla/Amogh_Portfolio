@@ -29,17 +29,6 @@ const experiences = [
     ],
     stack: ["RAG", "FastAPI", "Python", "SQLAlchemy", "Alembic", "JWT", "PostgreSQL"],
   },
-  {
-    role: "Associate Software Engineer (AI Internship)",
-    company: "Thynk Technology India",
-    period: "Oct 2025 — Jan 2026",
-    points: [
-      "Developed and deployed scalable web modules to improve platform stability and performance.",
-      "Contributed to the design and maintenance of a RAG pipeline for context generation in ThynkLearn.",
-      "Assisted in training and fine-tuning models for ThynkChat, including tokenization and vector creation.",
-    ],
-    stack: ["Python", "RAG", "NLP", "Vector DBs"],
-  },
 ];
 
 export default function Experience() {

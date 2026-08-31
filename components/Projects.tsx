@@ -1,6 +1,50 @@
 "use client";
 const projects = [
   {
+    name: "ChurnGuard",
+
+    tagline: "End-to-End Customer Churn Prediction System",
+
+    description: "A complete machine learning system that predicts customer churn and takes the model beyond experimentation into a production-style prediction API with explainability, business impact analysis, monitoring, testing, and containerised deployment.",
+
+    points: [
+
+      "End-to-End ML Pipeline Covers exploratory analysis, feature engineering, model comparison, evaluation, deployment, monitoring, and testing",
+
+      "Model Explainability Uses SHAP to provide global feature importance and per-customer prediction explanations through the live API",
+
+      "Production ML Architecture Serves predictions through FastAPI, containerises the application with Docker, and tracks prediction volume and score drift through a Streamlit dashboard",
+
+    ],
+
+    stack: ["Python", "Pandas", "Scikit-learn", "XGBoost", "SHAP", "FastAPI", "Streamlit", "Docker", "Jupyter", "Pytest"],
+
+    github: "https://github.com/AmoghShukla/ChurnGuard-End-to-End-Customer-Churn-Prediction-System.git"
+
+  },
+  {
+    name: "SupplyMind AI",
+
+    tagline: "AI-Ready Supply Chain Disruption Orchestration",
+
+    description: "A supply-chain disruption orchestration backend that detects shipment exceptions, diagnoses probable root causes using historical incidents, generates recovery plans, evaluates budget constraints, and routes approved actions for execution or human approval.",
+
+    points: [
+
+      "Automated Disruption Pipeline Processes shipment exceptions through a structured Watcher, Diagnostic, Planner, Critic, and Executor workflow",
+
+      "Intelligent Incident Diagnosis Retrieves similar historical incidents and uses them to identify probable causes and construct multi-step recovery plans",
+
+      "Guardrailed Autonomous Operations Evaluates recovery plans against budget constraints and routes decisions through either automated execution or human approval",
+
+    ],
+
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Redis Streams", "pgvector", "Docker", "JWT", "REST API"],
+
+    github: "https://github.com/AmoghShukla/supplymind-ai.git"
+
+  },
+  {
     name: "ResolveHQ",
 
     tagline: "AI-Powered Customer Support Platform",

@@ -2,6 +2,7 @@
 
 import { useEffect, type MouseEvent } from "react";
 
+let fadeTimer: number | undefined;
 function switchTheme(event: MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
@@ -11,10 +12,14 @@ function switchTheme(event: MouseEvent<HTMLButtonElement>) {
       localStorage.setItem("portfolio-theme", next);
     } catch {}
   };
-  if (
-    !document.startViewTransition ||
-    matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    apply();
+    return;
+  }
+  if (!document.startViewTransition) {
+    root.dataset.fade = "";
+    clearTimeout(fadeTimer);
+    fadeTimer = window.setTimeout(() => delete root.dataset.fade, 900);
     apply();
     return;
   }
@@ -28,6 +33,16 @@ function switchTheme(event: MouseEvent<HTMLButtonElement>) {
       Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)),
     ) + "px",
   );
+  if (
+    "registerProperty" in CSS &&
+    CSS.supports("mask-image", "radial-gradient(black, transparent)")
+  ) {
+    root.dataset.wave = "";
+    root.style.setProperty(
+      "--feather",
+      Math.round(Math.hypot(innerWidth, innerHeight) * 0.55) + "px",
+    );
+  }
   document.startViewTransition(apply);
 }
 

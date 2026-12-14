@@ -1,29 +1,25 @@
 import type { Metadata } from "next";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
+const title = "Amogh Shukla — AI & Backend Engineer";
+const description =
+  "Explore Amogh Shukla’s Python APIs, agent workflows and machine learning projects, experience and four role-specific resumes.";
 export const metadata: Metadata = {
-  title: "Amogh Shukla — Software Engineer",
-  description: "Software Engineering Intern — Python, FastAPI, Backend Systems",
-  openGraph: {
-    title: "Amogh Shukla — Software Engineer",
-    description: "Software Engineering Intern specializing in backend systems, APIs, and clean code.",
-    type: "website",
-  },
+  metadataBase: new URL("https://amoghshukla.vercel.app"),
+  title,
+  description,
+  openGraph: { title, description, type: "website", images: ["/knot.webp"] },
+  twitter: { card: "summary", title, description, images: ["/knot.webp"] },
 };
-
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
-      </head>
-      <body className="antialiased">{children}</body>
+    <html lang="en">
+      <body className={GeistSans.className}>{children}</body>
     </html>
   );
 }

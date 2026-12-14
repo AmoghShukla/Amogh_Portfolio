@@ -1,3 +1,4 @@
+import SmoothLinks from "@/components/SmoothLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import { resumes } from "./resumes";
 import Image from "next/image";
@@ -80,6 +81,7 @@ export default function Home() {
       <a className="skip" href="#main">
         Skip to content
       </a>
+      <SmoothLinks />
       <header>
         <nav aria-label="Main">
           <a className="brand" href="#main" aria-label="Amogh Shukla home">

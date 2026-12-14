@@ -565,6 +565,12 @@ h1 span {
     gap: 8px;
   }
 }
+/* The new snapshot fades in across a broad band instead of a hard circle. */
+@property --wave {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 @media (prefers-reduced-motion: no-preference) {
   ::view-transition-old(root),
   ::view-transition-new(root) {
@@ -572,15 +578,55 @@ h1 span {
     mix-blend-mode: normal;
   }
   ::view-transition-new(root) {
-    animation: iris 620ms cubic-bezier(0.65, 0, 0.18, 1) both;
+    animation: dissolve 1s ease-in-out both;
   }
-  @keyframes iris {
+  @keyframes dissolve {
     from {
-      clip-path: circle(0 at var(--origin));
+      opacity: 0;
     }
     to {
-      clip-path: circle(var(--reach) at var(--origin));
+      opacity: 1;
     }
+  }
+  :root[data-wave]::view-transition-new(root) {
+    mask-image: radial-gradient(
+      circle at var(--origin),
+      black calc(var(--wave) - var(--feather)),
+      transparent var(--wave)
+    );
+    animation: reveal 1.25s cubic-bezier(0.31, 0.12, 0.48, 1) both;
+  }
+  @keyframes reveal {
+    from {
+      --wave: 0px;
+    }
+    to {
+      --wave: calc(var(--reach) + var(--feather));
+    }
+  }
+  :root[data-fade]
+    :is(
+      header,
+      .theme,
+      .hero img,
+      a,
+      .btn,
+      .card,
+      .calendar,
+      .tags span,
+      b,
+      small,
+      span,
+      strong,
+      p,
+      [data-level]
+    ),
+  :root[data-fade] body {
+    transition:
+      color 0.85s ease-in-out,
+      background-color 0.85s ease-in-out,
+      border-color 0.85s ease-in-out,
+      filter 0.85s ease-in-out;
   }
   .theme svg,
   .card .row > svg,
@@ -658,14 +704,14 @@ h1 span {
     article,
     .grid > .card,
     .calendar {
-      animation: arrive linear both;
+      animation: arrive ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 85px;
+      animation-range: entry 0% entry 24vh;
     }
     @keyframes arrive {
       from {
-        opacity: 0.4;
-        translate: 0 18px;
+        opacity: 0.65;
+        translate: 0 12px;
       }
       to {
         opacity: 1;

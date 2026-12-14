@@ -27,7 +27,7 @@ const projects = [
     "Python,FastAPI,SHAP",
     "M3 19h18M5 15l5-6 4 3 6-8M15 4h5v5",
     "Prepare customer data|Score with XGBoost|Explain with SHAP|Log the prediction",
-    "On the 7,043-record IBM Telco dataset, logistic regression scored 0.848 ROC-AUC and XGBoost scored 0.838. I chose XGBoost for fast, per-customer explanations with TreeExplainer. The model caught 76% of churners in the reported evaluation.",
+    "I chose XGBoost for fast explanations with TreeExplainer. It identified 76% of churners in the test set, and the API shows which five factors influenced each score.",
   ],
   [
     "CertivaX",
@@ -79,6 +79,9 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Person",
             name: "Amogh Shukla",
+            url: "https://amoghshukla.vercel.app",
+            jobTitle: "Quality Assurance Intern",
+            knowsAbout: ["Python", "FastAPI", "Machine learning", "Test automation"],
             sameAs: [github, linkedin],
             alumniOf: {
               "@type": "CollegeOrUniversity",
@@ -122,23 +125,26 @@ export default function Home() {
             </h1>
             <strong>AI &amp; Backend Engineer</strong>
             <p>
-              I build Python APIs that explain customer churn and help teams
-              respond to shipment delays. At Coditas and Quick Heal, I’ve worked
-              on backend services, AI workflows and test automation.
+              I build Python APIs that explain churn predictions and route
+              shipment delays for human review. I worked on FastAPI services
+              at Coditas and now automate software testing at Quick Heal.
             </p>
             <div className="actions">
-              <a className="btn primary" href="/resumes/Amogh_Shukla_Python_Backend.pdf" download>
-                {file} Download resume
+              <a className="btn primary" href="/resumes/Amogh_Shukla_GenAI_Agentic_AI.pdf" download aria-label="Download GenAI resume PDF">
+                {file} GenAI resume
               </a>
-              <a className="btn" href="#projects">
-                View projects <Icon path="M12 4v16m-7-7 7 7 7-7" />
+              <a className="btn" href="/resumes/Amogh_Shukla_Python_Backend.pdf" download aria-label="Download Python backend resume PDF">
+                {file} Backend resume
               </a>
             </div>
-            <a href="#resumes" style={{marginTop: 14, color: "var(--accent)", width: "fit-content", fontSize: 14}}>All four role-specific resumes ↓</a>
+            <div className="shortcuts">
+              <a href="#projects">Try the demos ↓</a>
+              <a href="#resumes">All resumes ↓</a>
+            </div>
             <div className="social">
-              <a href={github}>GitHub {out}</a>
+              <a href={"mailto:" + email}>Email me {out}</a>
               <a href={linkedin}>LinkedIn {out}</a>
-              <a href={"mailto:" + email}>Email {out}</a>
+              <a href={github}>GitHub {out}</a>
             </div>
           </div>
           <Image
@@ -210,9 +216,10 @@ export default function Home() {
           <div className="grid">
             <div>
               <p>
-                I’m a software engineer based in Pune. I’m interested in how AI
-                fits into everyday decisions, especially when a system needs to
-                explain a prediction or ask someone to approve an action.
+                My QA work shapes how I build AI applications. I ask what
+                happens when a prediction is wrong, a request fails, or a
+                person needs to step in. In SupplyMind AI, that meant adding
+                a budget check before a recovery plan can run.
               </p>
               <h3>Education</h3>
               <p>
@@ -242,13 +249,6 @@ export default function Home() {
               </p>
             </div>
           </div>
-        </section>
-        <section id="github">
-          <div className="row">
-            <h2>GitHub activity</h2>
-            <a href={github}>@AmoghShukla {out}</a>
-          </div>
-          <Activity />
         </section>
         <section id="resumes">
           <h2>Resumes by role</h2>
@@ -285,8 +285,16 @@ export default function Home() {
             })}
           </div>
         </section>
+        <section id="github">
+          <div className="row">
+            <h2>GitHub activity</h2>
+            <a href={github}>@AmoghShukla {out}</a>
+          </div>
+          <Activity />
+        </section>
         <section id="contact">
           <h2>Get in touch</h2>
+          <p>I’m based in Pune and open to full-time roles in applied AI and Python backend engineering.</p>
           <a href={"mailto:" + email}>
             {email} {out}
           </a>

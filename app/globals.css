@@ -748,3 +748,39 @@ h1 span {
 .lab li:not(:last-child)::after {content:""; position:absolute; top:calc(50% + 14px); height:calc(100% - 28px); left:13px; border-left:2px solid var(--border)}
 #projects .grid {align-items:start}
 #projects .card > .row > a {margin-left:auto; font-size:14px}
+
+.hero .actions, .hero .social, .shortcuts {
+  flex-wrap: wrap;
+}
+.hero small {
+  line-height: 1.6;
+  letter-spacing: 1px;
+}
+.hero i { flex: none; }
+.shortcuts {
+  display: flex;
+  gap: 6px 24px;
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+}
+.shortcuts a, .hero .social a { min-height: 40px; }
+.shortcuts a:hover { text-decoration: underline; }
+.hero .social { margin-top: 6px; }
+.lab table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.lab caption { text-align: left; color: var(--accent); padding: 10px 0; }
+.lab th, .lab td { padding: 9px 0; border-bottom: 1px solid var(--line); text-align: left; }
+.lab tbody th { font-weight: 400; }
+.lab tr > :last-child { text-align: right; white-space: nowrap; }
+@media (max-width: 430px) {
+  .hero .actions .btn { flex: 1 1 145px; min-height: 46px; }
+  .hero .social { gap: 15px; }
+  .hero .social a { gap: 4px; }
+  .hero img { width: min(62%, 235px); }
+}

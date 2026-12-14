@@ -24,7 +24,7 @@ function Churn() {
     </select></label>
     {net!==2 && <label><input type="checkbox" checked={support} onChange={e=>toggle(e.target.checked)}/> Technical support</label>}
     <output>Estimated churn probability · {risk}%<progress aria-label="Churn risk" max="100" value={risk}/></output>
-    <p>This browser model uses logistic regression trained on IBM Telco data. It scored 0.832 ROC-AUC on 1,409 held-out records. The full API uses XGBoost and SHAP.</p>
+    <p>This demo runs a smaller logistic regression model in your browser. The full API uses XGBoost and SHAP.</p>
   </>;
 }
 
@@ -63,6 +63,17 @@ export default function ProjectLab({name,steps,decision}:{name:string;steps:stri
     </div>
     <h4>How the full project works</h4>
     <ol>{steps.split("|").map(step=><li key={step}>{step}</li>)}</ol>
+    {name === "ChurnGuard" && (
+      <table>
+        <caption>IBM Telco · 7,043 customers</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">ROC-AUC</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Browser demo</th><td>0.832</td></tr>
+          <tr><th scope="row">Full logistic baseline</th><td>0.848</td></tr>
+          <tr><th scope="row">XGBoost API</th><td>0.838</td></tr>
+        </tbody>
+      </table>
+    )}
     <p>{decision}</p>
   </details>;
 }

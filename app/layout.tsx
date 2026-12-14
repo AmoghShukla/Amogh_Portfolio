@@ -4,7 +4,7 @@ import "./globals.css";
 
 const title = "Amogh Shukla — AI & Backend Engineer";
 const description =
-  "Explore Amogh Shukla’s Python APIs, agent workflows and machine learning projects, experience and four role-specific resumes.";
+  "Amogh Shukla builds Python APIs and applied AI tools in Pune. Try a churn prediction, explore shipment approvals, or download a GenAI or backend resume.";
 export const metadata: Metadata = {
   metadataBase: new URL("https://amoghshukla.vercel.app"),
   title,

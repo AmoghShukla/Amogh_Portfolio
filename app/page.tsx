@@ -1,3 +1,4 @@
+import { resumes } from "./resumes";
 import Image from "next/image";
 import Activity from "@/components/Activity";
 
@@ -36,28 +37,6 @@ const projects = [
     "Tournament organizers need to avoid double bookings. My scheduling service checks venue conflicts and team rest periods before saving match dates.",
     "Python,SQLAlchemy,Pydantic",
     "M3 6h18v15H3zM7 3v6m10-6v6M3 11h18M8 16l3 2 5-5",
-  ],
-];
-const resumes = [
-  [
-    "GenAI & Agentic AI",
-    "GenAI_Agentic_AI",
-    "For LLM engineering roles focused on retrieval, agent orchestration and evaluation.",
-  ],
-  [
-    "Python Backend Engineering",
-    "Python_Backend",
-    "For API teams working with FastAPI, PostgreSQL, Redis and authentication.",
-  ],
-  [
-    "Applied AI & Machine Learning",
-    "Applied_AI_ML",
-    "For applied AI roles integrating embeddings, semantic search and model outputs into software.",
-  ],
-  [
-    "Software Engineering",
-    "Software_Engineering",
-    "For generalist roles spanning service design, automated tests, debugging and release workflows.",
   ],
 ];
 function Icon({ path }: { path: string }) {
@@ -271,7 +250,7 @@ export default function Home() {
                   <div className="actions">
                     <a
                       className="btn"
-                      href={url}
+                      href={"/preview/" + id}
                       target="_blank"
                       rel="noopener"
                       aria-label={"Preview " + name + " PDF in new tab"}

@@ -1,3 +1,4 @@
+import ProjectLab from "@/components/ProjectLab";
 import SmoothLinks from "@/components/SmoothLinks";
 import ThemeToggle from "@/components/ThemeToggle";
 import { resumes } from "./resumes";
@@ -163,6 +164,7 @@ export default function Home() {
                     <Icon path={path} />
                   </b>
                   <small>{type}</small>
+                  <a href={github + "/" + slug} aria-label={name + " repository on GitHub"}>GitHub {out}</a>
                 </div>
                 <h3>{name}</h3>
                 <p>{description}</p>
@@ -171,20 +173,7 @@ export default function Home() {
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-                <div style={{borderTop: "1px solid var(--line)", marginTop: 20, paddingTop: 16}}>
-                  <div className="row" style={{justifyContent: "space-between", flexWrap: "wrap"}}>
-                    <details style={{flex: "1 1 150px", minWidth: 0}}>
-                      <summary style={{cursor: "pointer", color: "var(--accent)", fontWeight: 500}}>
-                        How it works
-                      </summary>
-                      <ol style={{paddingLeft: 22, marginTop: 16, lineHeight: 1.75, listStyle: "decimal"}}>
-                        {steps.split("|").map(step => <li key={step}>{step}</li>)}
-                      </ol>
-                      <p>{decision}</p>
-                    </details>
-                    <a href={github + "/" + slug} aria-label={name + " repository on GitHub"} style={{alignSelf: "flex-start"}}>GitHub {out}</a>
-                  </div>
-                </div>
+                <ProjectLab name={name} steps={steps} decision={decision} />
               </div>
             ))}
           </div>
@@ -195,7 +184,7 @@ export default function Home() {
             <div>Jul 2026 — Present</div>
             <div>
               <h3>Quick Heal Technologies</h3>
-              <span>Software Engineer Intern</span>
+              <span>Quality Assurance Intern</span>
               <p>
                 I traced 20+ product defects using application logs, SQL and MongoDB.
                 I also helped automate checks for 10+ features and APIs, including
@@ -204,10 +193,10 @@ export default function Home() {
             </div>
           </article>
           <article>
-            <div>Jan — Jul 2026</div>
+            <div>Jan — Jun 2026</div>
             <div>
               <h3>Coditas Solutions LLP</h3>
-              <span>Software Engineer Intern · Backend &amp; AI</span>
+              <span>Associate Software Engineer Intern · Backend &amp; AI</span>
               <p>
                 I built FastAPI services with PostgreSQL, SQLAlchemy and JWT
                 authentication. I added pytest coverage for API behavior and

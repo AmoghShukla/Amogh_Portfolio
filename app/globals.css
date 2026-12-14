@@ -731,3 +731,20 @@ h1 span {
     }
   }
 }
+
+.lab {margin-top:20px; border-top:1px solid var(--line)}
+.lab summary {cursor:pointer; color:var(--accent); font-weight:600; padding:16px 0 4px}
+.lab .panel {margin:14px 0 22px; padding:16px; background:var(--bg); border-radius:12px; display:grid; gap:14px; grid-template-columns:minmax(0,1fr)}
+.lab label,.lab select,.lab button,.lab output {font-family:inherit; font-size:15px; line-height:1.5; color:var(--ink)}
+.lab input,.lab progress {accent-color:var(--accent); vertical-align:middle}
+.lab input[type=range],.lab select,.lab progress {display:block; width:100%; margin:6px 0 0}
+.lab select,.lab button {background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:9px; cursor:pointer}
+.lab input[type=checkbox] {width:18px; height:18px; margin:0 6px 0 0}
+.lab output {background:var(--badge); color:var(--accent); font-weight:600; border-radius:8px; padding:12px}
+.lab .panel p {font-size:14px; margin:0}
+.lab ol {list-style:none; padding:0; margin:14px 0; counter-reset:stage}
+.lab li {display:flex; align-items:center; position:relative; gap:12px; min-height:42px; font-size:15px}
+.lab li::before {counter-increment:stage; content:counter(stage); display:grid; place-items:center; background:var(--badge); color:var(--accent); border-radius:50%; width:28px; height:28px; flex:none}
+.lab li:not(:last-child)::after {content:""; position:absolute; top:calc(50% + 14px); height:calc(100% - 28px); left:13px; border-left:2px solid var(--border)}
+#projects .grid {align-items:start}
+#projects .card > .row > a {margin-left:auto; font-size:14px}

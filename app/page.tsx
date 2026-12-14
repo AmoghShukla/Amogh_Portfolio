@@ -80,7 +80,7 @@ export default function Home() {
             "@type": "Person",
             name: "Amogh Shukla",
             url: "https://amoghshukla.vercel.app",
-            jobTitle: "Quality Assurance Intern",
+            jobTitle: "Software Engineer Intern",
             knowsAbout: ["Python", "FastAPI", "Machine learning", "Test automation"],
             sameAs: [github, linkedin],
             alumniOf: {
@@ -190,7 +190,7 @@ export default function Home() {
             <div>Jul 2026 — Present</div>
             <div>
               <h3>Quick Heal Technologies</h3>
-              <span>Quality Assurance Intern</span>
+              <span>Software Engineer Intern</span>
               <p>
                 I traced 20+ product defects using application logs, SQL and MongoDB.
                 I also helped automate checks for 10+ features and APIs, including

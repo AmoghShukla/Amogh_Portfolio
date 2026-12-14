@@ -1,3 +1,4 @@
+import ThemeToggle from "@/components/ThemeToggle";
 import Link from "next/link";
 import { resumes } from "../../resumes";
 import Image from "next/image";
@@ -18,7 +19,10 @@ export default async function Preview({
   const base = "/resumes/Amogh_Shukla_" + id;
   return (
     <main className="preview">
-      <Link href="/#resumes">← All resumes</Link>
+      <div className="row">
+        <Link href="/#resumes">← All resumes</Link>
+        <ThemeToggle />
+      </div>
       <h1>{resume[0]}</h1>
       <div className="actions">
         <a href={base + ".pdf"} className="btn">

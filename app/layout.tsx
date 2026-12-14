@@ -18,7 +18,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Set the palette before first paint, even on direct resume links. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(() => {
+          let theme;
+          try { theme = localStorage.getItem("portfolio-theme"); } catch {}
+          document.documentElement.dataset.theme = theme === "light" || theme === "dark"
+            ? theme : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        })()`,
+          }}
+        />
+      </head>
       <body className={GeistSans.className}>{children}</body>
     </html>
   );

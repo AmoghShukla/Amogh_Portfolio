@@ -11,10 +11,12 @@ const projects = [
   [
     "SupplyMind AI",
     "supplymind-ai",
-    "Agent workflows",
+    "Shipment automation",
     "When shipments go off schedule, a five-stage Python workflow retrieves similar incidents, proposes a response and checks the budget before execution or human review.",
     "FastAPI,PostgreSQL,Python",
     "M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5",
+    "Detect a delay|Find similar incidents|Price a recovery plan|Check budget and approval",
+    "The demo runs deterministically with seeded incidents. I can replay a delayed shipment, inspect each step and see why a plan went to a reviewer. Approved actions run against a simulated shipment.",
   ],
   [
     "ChurnGuard",
@@ -23,6 +25,8 @@ const projects = [
     "To help retention teams prioritize outreach, I built an API that scores churn risk and shows the five factors with the strongest influence on each prediction.",
     "Python,FastAPI,SHAP",
     "M3 19h18M5 15l5-6 4 3 6-8M15 4h5v5",
+    "Prepare customer data|Score with XGBoost|Explain with SHAP|Log the prediction",
+    "On the 7,043-record IBM Telco dataset, logistic regression scored 0.848 ROC-AUC and XGBoost scored 0.838. I chose XGBoost for fast, per-customer explanations with TreeExplainer. The model caught 76% of churners in the reported evaluation.",
   ],
   [
     "CertivaX",
@@ -31,6 +35,8 @@ const projects = [
     "I built services for certification candidates to book exam slots and access documents. The backend checks eligibility and generates time-limited links to files in S3.",
     "FastAPI,SQLAlchemy,AWS S3",
     "M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-6",
+    "Check eligibility|Allocate an exam slot|Issue a temporary file link|Retrieve from S3",
+    "Booking an exam and accessing a document require different checks. The API handles eligibility and slot allocation, while a signed URL grants temporary access to a specific file without making the bucket public.",
   ],
   [
     "LeagueForge",
@@ -39,6 +45,8 @@ const projects = [
     "Tournament organizers need to avoid double bookings. My scheduling service checks venue conflicts and team rest periods before saving match dates.",
     "Python,SQLAlchemy,Pydantic",
     "M3 6h18v15H3zM7 3v6m10-6v6M3 11h18M8 16l3 2 5-5",
+    "Generate fixtures|Check venue availability|Check team rest|Save the schedule",
+    "A free venue is only one constraint. If a team played too recently, the proposed slot still fails validation. Checking both constraints before saving keeps the fixture list consistent.",
   ],
 ];
 function Icon({ path }: { path: string }) {
@@ -106,24 +114,26 @@ export default function Home() {
         <div className="hero">
           <div>
             <small>
-              <i /> Pune, India
+              <i /> Pune, India · Open to full-time roles
             </small>
             <h1>
               Amogh Shukla<span>.</span>
             </h1>
             <strong>AI &amp; Backend Engineer</strong>
             <p>
-              I build Python APIs and AI systems, from agents that plan shipment
-              recovery to models that explain customer churn.
+              I build Python APIs that explain customer churn and help teams
+              respond to shipment delays. At Coditas and Quick Heal, I’ve worked
+              on backend services, AI workflows and test automation.
             </p>
             <div className="actions">
-              <a className="btn primary" href="#resumes">
-                {file} Choose a resume
+              <a className="btn primary" href="/resumes/Amogh_Shukla_Python_Backend.pdf" download>
+                {file} Download resume
               </a>
               <a className="btn" href="#projects">
                 View projects <Icon path="M12 4v16m-7-7 7 7 7-7" />
               </a>
             </div>
+            <a href="#resumes" style={{marginTop: 14, color: "var(--accent)", width: "fit-content", fontSize: 14}}>All four role-specific resumes ↓</a>
             <div className="social">
               <a href={github}>GitHub {out}</a>
               <a href={linkedin}>LinkedIn {out}</a>
@@ -146,19 +156,13 @@ export default function Home() {
             <a href={github + "?tab=repositories"}>All repositories {out}</a>
           </div>
           <div className="grid">
-            {projects.map(([name, slug, type, description, tags, path]) => (
-              <a
-                className="card"
-                key={slug}
-                href={github + "/" + slug}
-                aria-label={name + " repository on GitHub"}
-              >
+            {projects.map(([name, slug, type, description, tags, path, steps, decision]) => (
+              <div className="card" key={slug}>
                 <div className="row">
                   <b>
                     <Icon path={path} />
                   </b>
                   <small>{type}</small>
-                  {out}
                 </div>
                 <h3>{name}</h3>
                 <p>{description}</p>
@@ -167,7 +171,21 @@ export default function Home() {
                     <span key={tag}>{tag}</span>
                   ))}
                 </div>
-              </a>
+                <div style={{borderTop: "1px solid var(--line)", marginTop: 20, paddingTop: 16}}>
+                  <div className="row" style={{justifyContent: "space-between", flexWrap: "wrap"}}>
+                    <details style={{flex: "1 1 150px", minWidth: 0}}>
+                      <summary style={{cursor: "pointer", color: "var(--accent)", fontWeight: 500}}>
+                        How it works
+                      </summary>
+                      <ol style={{paddingLeft: 22, marginTop: 16, lineHeight: 1.75, listStyle: "decimal"}}>
+                        {steps.split("|").map(step => <li key={step}>{step}</li>)}
+                      </ol>
+                      <p>{decision}</p>
+                    </details>
+                    <a href={github + "/" + slug} aria-label={name + " repository on GitHub"} style={{alignSelf: "flex-start"}}>GitHub {out}</a>
+                  </div>
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -179,9 +197,9 @@ export default function Home() {
               <h3>Quick Heal Technologies</h3>
               <span>Software Engineer Intern</span>
               <p>
-                I investigated over 20 defects using logs, SQL and MongoDB, and
-                helped automate checks for more than 10 product features and
-                APIs.
+                I traced 20+ product defects using application logs, SQL and MongoDB.
+                I also helped automate checks for 10+ features and APIs, including
+                endpoint policy and reporting workflows with Java, Selenium and TestNG.
               </p>
             </div>
           </article>
@@ -191,9 +209,9 @@ export default function Home() {
               <h3>Coditas Solutions LLP</h3>
               <span>Software Engineer Intern · Backend &amp; AI</span>
               <p>
-                I built FastAPI services with JWT authentication and automated
-                tests, and integrated retrieval and multi-agent workflows into
-                Python applications.
+                I built FastAPI services with PostgreSQL, SQLAlchemy and JWT
+                authentication. I added pytest coverage for API behavior and
+                integrated document retrieval and multi-agent workflows into Python applications.
               </p>
             </div>
           </article>
@@ -213,7 +231,7 @@ export default function Home() {
                 <br />
                 Ajeenkya D Y Patil University, Pune
                 <br />
-                May 2026 · CGPA 8.80
+                May 2026 · CGPA 8.80/10
               </p>
             </div>
             <div>
@@ -244,7 +262,7 @@ export default function Home() {
           <Activity />
         </section>
         <section id="resumes">
-          <h2>Choose a resume for your role</h2>
+          <h2>Resumes by role</h2>
           <div className="grid">
             {resumes.map(([name, id, description]) => {
               const url = "/resumes/Amogh_Shukla_" + id + ".pdf";

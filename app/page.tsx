@@ -1,3 +1,4 @@
+import ThemeToggle from "@/components/ThemeToggle";
 import { resumes } from "./resumes";
 import Image from "next/image";
 import Activity from "@/components/Activity";
@@ -91,9 +92,12 @@ export default function Home() {
             <a href="#github">GitHub</a>
             <a href="#contact">Contact</a>
           </div>
-          <a className="btn" href="#resumes">
-            {file} Resumes
-          </a>
+          <div className="tools">
+            <ThemeToggle />
+            <a className="btn" href="#resumes">
+              {file} Resumes
+            </a>
+          </div>
         </nav>
       </header>
       <main id="main">

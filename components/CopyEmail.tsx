@@ -23,10 +23,14 @@ export default function CopyEmail({ email }: { email: string }) {
   }
   return (
     <div className="email-tools">
-      <a href={"mailto:" + email}>{email} ↗</a>
+      <a href={"mailto:" + email} className="email-link">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+        {email}
+      </a>
       <button
         className="btn copy"
         type="button"
+        aria-label="Copy email address"
         data-state={state}
         onClick={copy}
       >
@@ -46,14 +50,13 @@ export default function CopyEmail({ email }: { email: string }) {
           </g>
           <path className="confirmed" d="m4 12 5 5L20 6" />
         </svg>
-        <span aria-live="polite">
-          {state === "done"
-            ? "Copied"
-            : state === "pending"
-              ? "Copying…"
-              : "Copy email"}
+        <span className="copy-label" aria-hidden="true">
+          <span className="copy-idle">Copy email</span>
+          <span className="copy-pending">Copying…</span>
+          <span className="copy-done">Copied</span>
         </span>
       </button>
+      <span role="status" className="sr-feedback">{state === "done" ? "Email address copied" : ""}</span>
       {state === "error" && (
         <div role="status">
           Clipboard unavailable. Select the email address to copy it manually.

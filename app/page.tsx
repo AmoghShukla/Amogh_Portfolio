@@ -294,14 +294,15 @@ export default function Home() {
           <Activity />
         </section>
         <section id="contact">
-          <h2>Get in touch</h2>
-          <p>I’m based in Pune and open to full-time roles in applied AI and Python backend engineering.</p>
-          <CopyEmail email={email} />
+          <div className="contact-panel"><div className="contact-intro"><h2>Get in touch</h2>
+          <p>I’m based in Pune and open to full-time roles in applied AI and Python backend engineering.</p></div>
+          <div className="contact-actions"><CopyEmail email={email} />
           <div className="social">
             <a href={linkedin}>LinkedIn {out}</a>
             <a href={github}>GitHub {out}</a>
-            <a href="#main">Back to top ↑</a>
+            <a className="back-top" href="#main">Back to top ↑</a>
           </div>
+          </div></div>
         </section>
       </main>
     </>

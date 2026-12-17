@@ -1,6 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useId, useRef, type PointerEvent } from "react";
+
+// Keep the native range value clamped. Only the track stretches past its edge.
+function stretch(event: PointerEvent<HTMLDivElement>) {
+  const input=event.target;
+  if(!(input instanceof HTMLInputElement) || input.type!=="range" || !event.buttons)return;
+  const box=input.getBoundingClientRect();
+  const left=event.clientX - box.left;
+  const right=event.clientX - box.right;
+  const overshoot=left<0 ? -left : Math.max(0,right);
+  input.style.transformOrigin=left<0?"right":"left";
+  input.style.setProperty("--stretch",String(1+12*Math.tanh(overshoot/85)/Math.max(1,box.width)));
+}
+
+function release(event:PointerEvent<HTMLDivElement>){
+  if(event.target instanceof HTMLInputElement)event.target.style.removeProperty("--stretch");
+}
 
 function Churn() {
   const [months, tenure] = useState(2);
@@ -39,7 +55,7 @@ function Shipment() {
     <label>Freight quote · ${cost}<input type="range" min="100" max="1200" step="50" value={cost} onChange={e=>{quote(+e.target.value);approve(false)}}/></label>
     <label>Approval limit · ${limit}<input type="range" min="100" max="1200" step="50" value={limit} onChange={e=>{budget(+e.target.value);approve(false)}}/></label>
     <label><input type="checkbox" checked={auto} onChange={e=>{enable(e.target.checked);approve(false)}}/> Auto-approve within budget</label>
-    <output>{approved ? "Reviewer approved · Recovery scheduled" : !review ? "Within budget · Recovery scheduled automatically" : cost>limit ? "$"+(cost-limit)+" over budget · Review required" : "Automatic approval off · Review required"}</output>
+    <output data-confirmed={approved}>{approved ? "Reviewer approved · Recovery scheduled" : !review ? "Within budget · Recovery scheduled automatically" : cost>limit ? "$"+(cost-limit)+" over budget · Review required" : "Automatic approval off · Review required"}</output>
     {review && <button type="button" className="btn" onClick={()=>approve(!approved)}>{approved?"Reset decision":"Simulate reviewer approval"}</button>}
   </>;
 }
@@ -55,13 +71,31 @@ function Rules({exam}:{exam:boolean}) {
 }
 
 export default function ProjectLab({name,steps,decision}:{name:string;steps:string;decision:string}) {
-  return <details className="lab">
-    <summary>{name==="ChurnGuard"?"Try a prediction":"Try a simulation"}</summary>
-    <div className="panel">
+  const id=useId();
+  const [open,setOpen]=useState(false);
+  const trigger=useRef<HTMLButtonElement>(null);
+  const label=name==="ChurnGuard"?"Try a prediction":"Try a simulation";
+  return <div className="lab" onKeyDown={event=>{
+    if(event.key==="Escape"&&open){
+      event.preventDefault();
+      setOpen(false);
+      trigger.current?.focus();
+    }
+  }}>
+    <button className="lab-trigger" type="button" ref={trigger} aria-controls={id} aria-expanded={open} aria-label={(open?"Close demo":label)+" · "+name} onClick={()=>setOpen(!open)}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+        <path className="initial" d="M7 4v16l13-8z"/>
+        <path className="confirmed" d="m6 6 12 12M6 18 18 6"/>
+      </svg>
+      {open?"Close demo":label}
+    </button>
+    <div id={id} className="lab-content" inert={!open} role="region" aria-label={name+" demo"}>
+    <div className="lab-clip">
+    <div className="panel" onPointerMove={stretch} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}>
       <small>{name==="ChurnGuard"?"Local model":"Interactive example · simulated"}</small>
       {name==="ChurnGuard"?<Churn/>:name==="SupplyMind AI"?<Shipment/>:<Rules exam={name==="CertivaX"}/>}
     </div>
-    <h4>How the full project works</h4>
+    <details className="implementation"><summary>How the full project works</summary>
     <ol>{steps.split("|").map(step=><li key={step}>{step}</li>)}</ol>
     {name === "ChurnGuard" && (
       <table>
@@ -75,5 +109,5 @@ export default function ProjectLab({name,steps,decision}:{name:string;steps:stri
       </table>
     )}
     <p>{decision}</p>
-  </details>;
+  </details></div></div></div>;
 }

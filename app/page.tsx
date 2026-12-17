@@ -1,3 +1,4 @@
+import CopyEmail from "@/components/CopyEmail";
 import ProjectLab from "@/components/ProjectLab";
 import SmoothLinks from "@/components/SmoothLinks";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -295,9 +296,7 @@ export default function Home() {
         <section id="contact">
           <h2>Get in touch</h2>
           <p>I’m based in Pune and open to full-time roles in applied AI and Python backend engineering.</p>
-          <a href={"mailto:" + email}>
-            {email} {out}
-          </a>
+          <CopyEmail email={email} />
           <div className="social">
             <a href={linkedin}>LinkedIn {out}</a>
             <a href={github}>GitHub {out}</a>

@@ -784,3 +784,72 @@ h1 span {
   .hero .social a { gap: 4px; }
   .hero img { width: min(62%, 235px); }
 }
+
+/* Keep primary actions easy to reach, including on touch displays. */
+.links a, .shortcuts a, .hero .social a {min-height:44px}
+.links a, #projects .card > .row > a {min-width:44px;justify-content:center}
+#projects .card .row small{flex:1;min-width:0;line-height:1.4}
+#projects .card .row {flex-wrap:wrap}
+#projects .card{min-width:0}
+#resumes .actions .btn{flex:1}
+.email-tools{display:flex; align-items:center;flex-wrap:wrap;gap:12px 22px}
+.email-tools a{color:var(--accent);font-weight:500;user-select:all;overflow-wrap:anywhere;display:inline-flex}
+.email-tools a:hover{text-decoration:underline}
+.copy{background:var(--surface);color:var(--ink);cursor:pointer;min-width:152px;font-family:inherit}
+.copy span{color:inherit}
+.copy[data-state=done]{background:var(--badge);border-color:var(--accent);color:var(--accent)}
+.email-tools [role=status]{flex-basis:100%;margin:0}
+.lab .lab-trigger{
+ display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;
+ margin-top:16px;border:1px solid transparent;background:var(--badge);color:var(--accent);font-weight:600;
+}
+.lab .lab-trigger:hover,.lab .lab-trigger[aria-expanded=true]{border-color:var(--accent)}
+.lab .lab-trigger:active,.copy:active{background:var(--line)}
+.lab-content{display:grid;grid-template-rows:0fr}
+.lab-clip{min-height:0;overflow:clip}
+.lab-content:not([inert]){grid-template-rows:1fr}
+.lab .panel{margin-bottom:8px}
+.lab label:has(input[type=checkbox]){display:flex;align-items:center;min-height:44px;cursor:pointer}
+.lab input[type=checkbox]{flex:none}
+.lab select,.lab input[type=range]{min-height:44px;cursor:pointer}
+.lab input[type=range]{margin:0}
+.lab summary{padding:12px 5px;min-height:48px;line-height:1.5}
+.lab .implementation{padding:4px}
+.lab .implementation p{margin-bottom:0}
+.card:has(.lab-trigger[aria-expanded=true]){border-color:var(--accent);box-shadow:0 8px 32px #7350ed14}
+:is(.copy,.lab-trigger) .confirmed,
+:is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .initial{opacity:0}
+:is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .confirmed{opacity:1}
+@media(max-width:760px){
+ :root{scroll-padding-top:110px}
+ .email-tools a{font-size:15px}
+ .lab .panel{padding:12px}
+ .lab select{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .lab-content{transition:grid-template-rows .48s cubic-bezier(.22,.8,.25,1)}
+ .lab input[type=range]{transform:scaleX(var(--stretch,1));transition:transform .45s cubic-bezier(.16,1.55,.36,1)}
+ .lab input[type=range]:active{transition:none}
+ .lab .panel{opacity:0;transform:translateY(6px);transition:opacity .18s,transform .32s}
+ .lab-content:not([inert]) .panel{opacity:1;transform:none;transition-delay:.05s}
+ .lab-content:not([inert]) .implementation{animation:stage-in .32s ease-out .14s backwards}
+ @keyframes stage-in{from{opacity:0;transform:translateY(5px)}}
+ .lab-trigger,.copy,#projects .card{transition:background-color .2s,border-color .25s,box-shadow .35s}
+ .copy[data-state=done],.lab output[data-confirmed=true]{animation:confirm .58s ease-out}
+ @keyframes confirm{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+ :is(.copy,.lab-trigger) :is(.initial,.confirmed){transition:opacity .2s, filter .25s,transform .3s;transform-origin:center}
+ :is(.copy,.lab-trigger) .confirmed,:is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .initial{filter:blur(4px);transform:scale(.72) rotate(-18deg)}
+ :is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .confirmed{filter:none;transform:none}
+ .theme svg{view-transition-name:theme-icon}
+ ::view-transition-old(theme-icon){animation:icon-out .28s ease-in both}
+ ::view-transition-new(theme-icon){animation:icon-out .32s ease-out .09s reverse both}
+ @keyframes icon-out{to{opacity:0;filter:blur(4px);transform:rotate(35deg) scale(.7)}}
+ @supports (mask-image:linear-gradient(black,transparent)){
+ .lab-content:not([inert]) .panel,.implementation[open] ol{
+ mask-image:linear-gradient(to bottom,black 40%,transparent 60%);
+ mask-size:100% 260%;mask-repeat:no-repeat;
+ animation:uncover .55s cubic-bezier(.15,.75,.3,1);
+ }
+ @keyframes uncover{from{mask-position:0 100%}to{mask-position:0 0}}
+ }
+}

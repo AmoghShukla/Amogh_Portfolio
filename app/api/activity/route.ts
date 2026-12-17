@@ -12,7 +12,8 @@ export async function GET() {
     if (
       !Array.isArray(days) ||
       days.length < 365 ||
-      days.length > 367 ||
+      // GitHub aligns the first column to Sunday, adding up to six days.
+      days.length > 373 ||
       !days.every(
         ({ date, count, level }, i) =>
           /^\d{4}-\d{2}-\d{2}$/.test(date) &&

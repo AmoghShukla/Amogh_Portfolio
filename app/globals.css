@@ -104,6 +104,9 @@ strong {
   gap: 0;
 }
 .btn {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.25;
   border: 1px solid var(--border);
   border-radius: 10px;
   font-size: 15px;
@@ -644,7 +647,7 @@ h1 span {
   }
   .theme:active,
   .btn:active {
-    transform: scale(0.96);
+    transform: scale(0.985);
   }
   @media (hover: hover) {
     .theme:hover svg {
@@ -706,11 +709,11 @@ h1 span {
     .calendar {
       animation: arrive ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% entry 24vh;
+      animation-range: entry 0% entry 18vh;
     }
     @keyframes arrive {
       from {
-        opacity: 0.65;
+        opacity: 0.84;
         translate: 0 12px;
       }
       to {
@@ -725,8 +728,8 @@ h1 span {
     }
     @keyframes drift {
       to {
-        rotate: 9deg;
-        scale: 0.92;
+        rotate: 5deg;
+        scale: 0.96;
       }
     }
   }
@@ -827,7 +830,7 @@ h1 span {
  .lab select{font-size:16px}
 }
 @media(prefers-reduced-motion:no-preference){
- .lab-content{transition:grid-template-rows .48s cubic-bezier(.22,.8,.25,1)}
+ .lab-content{transition:grid-template-rows .46s cubic-bezier(.32,.04,.23,1)}
  .lab input[type=range]{transform:scaleX(var(--stretch,1));transition:transform .45s cubic-bezier(.16,1.55,.36,1)}
  .lab input[type=range]:active{transition:none}
  .lab .panel{opacity:0;transform:translateY(6px);transition:opacity .18s,transform .32s}
@@ -838,7 +841,7 @@ h1 span {
  .copy[data-state=done],.lab output[data-confirmed=true]{animation:confirm .58s ease-out}
  @keyframes confirm{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 40%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
  :is(.copy,.lab-trigger) :is(.initial,.confirmed){transition:opacity .2s, filter .25s,transform .3s;transform-origin:center}
- :is(.copy,.lab-trigger) .confirmed,:is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .initial{filter:blur(4px);transform:scale(.72) rotate(-18deg)}
+ :is(.copy,.lab-trigger) .confirmed,:is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .initial{filter:blur(1.5px);transform:scale(.88) rotate(-8deg)}
  :is(.copy[data-state=done],.lab-trigger[aria-expanded=true]) .confirmed{filter:none;transform:none}
  .theme svg{view-transition-name:theme-icon}
  ::view-transition-old(theme-icon){animation:icon-out .28s ease-in both}
@@ -846,10 +849,51 @@ h1 span {
  @keyframes icon-out{to{opacity:0;filter:blur(4px);transform:rotate(35deg) scale(.7)}}
  @supports (mask-image:linear-gradient(black,transparent)){
  .lab-content:not([inert]) .panel,.implementation[open] ol{
- mask-image:linear-gradient(to bottom,black 40%,transparent 60%);
+
  mask-size:100% 260%;mask-repeat:no-repeat;
  animation:uncover .55s cubic-bezier(.15,.75,.3,1);
  }
- @keyframes uncover{from{mask-position:0 100%}to{mask-position:0 0}}
+ @keyframes uncover{from{mask-image:linear-gradient(black 40%,transparent 60%);mask-position:0 100%}to{mask-image:linear-gradient(black 40%,transparent 60%);mask-position:0 0}}
  }
+}
+
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 60px);
+  padding: clamp(24px, 4vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top left, color-mix(in srgb,var(--accent) 8%, transparent),transparent 65%), var(--surface);
+}
+.contact-intro h2 { margin: 0; }
+.contact-intro p { max-width: 42ch; margin: 12px 0 0; }
+.email-tools { gap: 8px 12px; }
+.email-link { gap: 9px; }
+.email-link svg,.btn svg,.lab-trigger svg { flex: none; display: block; }
+.contact-actions .social { flex-wrap: wrap; gap: 6px 20px; margin-top: 15px; border-top: 1px solid var(--line); padding-top: 8px; }
+.contact-actions .back-top { margin-left: auto; }
+.copy { min-width: 0; padding-inline: 16px; }
+.copy-label { display: grid; text-align: left; }
+.copy-label > span { grid-area: 1 / 1; opacity: 0; }
+.copy:is([data-state=idle],[data-state=error]) .copy-idle,
+.copy[data-state=pending] .copy-pending,
+.copy[data-state=done] .copy-done { opacity: 1; }
+.sr-feedback { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (max-width: 960px) {
+  .contact-panel { grid-template-columns: minmax(0,1fr); }
+  .contact-intro p { max-width: 62ch; }
+}
+@media (max-width: 540px) {
+  .contact-panel { padding: 20px; gap: 20px; }
+  .contact-actions .social { gap: 4px 12px; font-size: 13px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .copy-label > span { transition: opacity .18s ease-in-out; }
+  @supports (interpolate-size: allow-keywords) {
+    .implementation { interpolate-size: allow-keywords; }
+    .implementation::details-content { block-size:0; overflow:clip; transition:block-size .36s ease, content-visibility .36s allow-discrete; }
+    .implementation[open]::details-content { block-size:auto; }
+  }
 }
